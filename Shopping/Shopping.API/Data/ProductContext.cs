@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Configuration;
+using MongoDB.Bson;
 using MongoDB.Driver;
 using Shopping.API.Models;
 using System;
@@ -16,6 +17,9 @@ namespace Shopping.API.Data
             var database = client.GetDatabase(configuration["DatabaseSettings:DatabaseName"]);
 
             Products = database.GetCollection<Product>(configuration["DatabaseSettings:CollectionName"]);
+
+            var products = Products.Find(p => true).ToListAsync();
+
             SeedData(Products);
         }
 
