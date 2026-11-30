@@ -1,3 +1,5 @@
+version: '3.4'
+
 services:
   shopping.api:
     container_name: shoppingapi
@@ -7,18 +9,18 @@ services:
     depends_on:
       - shopping.db
     ports:
-      - "8000:8080"
+      - "8000:80"
 
   shopping.client:
     container_name: shoppingclient
     environment:
       - ASPNETCORE_ENVIRONMENT=Development 
-      - "ShoppingAPIUrl=http://shoppingapi:8080"
+      - "ShoppingAPIUrl=http://shoppingapi"
     depends_on:
       - shopping.db
       - shopping.api
     ports:
-      - "8001:8080"
+      - "8001:80"
 
   shopping.db:
     container_name: shoppingdb
