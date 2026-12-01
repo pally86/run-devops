@@ -16,10 +16,10 @@ spec:
     spec:
       containers:
         - name: shoppingclient
-          image: shoppingacr.azurecr.io/shoppingclient:v2
-          imagePullPolicy: IfNotPresent          
+          image: shoppingacr1.azurecr.io/shoppingclient:v1
+          imagePullPolicy: IfNotPresent     
           ports:
-            - containerPort: 80
+            - containerPort: 8080
           env:
             - name: ASPNETCORE_ENVIRONMENT
               value: Development
@@ -48,4 +48,4 @@ spec:
     app: shoppingclient
   ports:
     - protocol: TCP
-      port: 80           
+      port: 8080     

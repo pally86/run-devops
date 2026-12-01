@@ -1,17 +1,20 @@
-version: '3.4'
-
 services:
   shopping.api:
-    image: ${DOCKER_REGISTRY-}shoppingapi
+    image: pally86/shoppingapi:latest
     build:
       context: .
       dockerfile: Shopping.API/Dockerfile
 
   shopping.client:
-    image: ${DOCKER_REGISTRY-}shoppingclient
+    image: pally86/shoppingclient:latest
     build:
       context: .
       dockerfile: Shopping.Client/Dockerfile
 
   shopping.db:
-    image: mongo
+    image: mongo:8.0
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
