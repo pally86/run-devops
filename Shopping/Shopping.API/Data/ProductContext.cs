@@ -18,8 +18,6 @@ namespace Shopping.API.Data
 
             Products = database.GetCollection<Product>(configuration["DatabaseSettings:CollectionName"]);
 
-            var products = Products.Find(p => true).ToListAsync();
-
             SeedData(Products);
         }
 
@@ -30,7 +28,7 @@ namespace Shopping.API.Data
             bool existProduct = productCollection.Find(p => true).Any();
             if (!existProduct)
             {
-                productCollection.InsertManyAsync(GetPreconfiguredProducts());
+                productCollection.InsertMany(GetPreconfiguredProducts());
             }
         }
 

@@ -3,4 +3,4 @@ kind: ConfigMap
 metadata:
   name: shoppingapi-configmap
 data:
-  shoppingapi_url: http://shoppingapi-service
+  shoppingapi_url: http://shoppingapi-service:8080
