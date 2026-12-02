@@ -11,7 +11,7 @@ resources:
 variables:
   # Container registry service connection established during pipeline creation
   dockerRegistryServiceConnection: '1acefd2b-dcae-4421-9a3c-c3fde2c9e431'
-  imageRepository: 'pally86rundevops'
+  imageRepository: 'shoppingapi'
   containerRegistry: 'shoppingacr1.azurecr.io'
   dockerfilePath: '$(Build.SourcesDirectory)/Shopping/Shopping.API/Dockerfile'
   tag: '$(Build.BuildId)'
