@@ -23,7 +23,6 @@ namespace Shopping.API.Controllers
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         }
 
-
         [HttpGet]
         public async Task<IEnumerable<Product>> Get()
         {
