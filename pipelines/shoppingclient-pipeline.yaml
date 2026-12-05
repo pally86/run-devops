@@ -17,7 +17,7 @@ resources:
 variables:
 
   # Container registry service connection established during pipeline creation
-  dockerRegistryServiceConnection: 'e2bd5050-0b04-449c-8cd9-9367bbf7b47e'
+  dockerRegistryServiceConnection: '1acefd2b-dcae-4421-9a3c-c3fde2c9e431'  # shoppingacr1
   imageRepository: 'shoppingclient'
   containerRegistry: 'shoppingacr1.azurecr.io'
   dockerfilePath: 'Shopping/Shopping.Client/Dockerfile'
@@ -60,7 +60,7 @@ stages:
     displayName: Deploy
     pool:
       vmImage: $(vmImageName)
-    environment: 'aspnetrunrundevops.default'
+    environment: 'pally86rundevops-3301.default'
     strategy:
       runOnce:
         deploy:
